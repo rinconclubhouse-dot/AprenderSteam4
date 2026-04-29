@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Project Guide — Wrobit</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=IBM+Plex+Sans+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cel:#44BCF9;--fuc:#E63289;--mar:#060036;--amb:#FFDC00;
+  --pur:#7B4FA0;--vrd:#059669;--bg:#ededed;--wh:#fff;
+  --word-blue:#2B579A;--word-bg:#F3F2F1;--word-tab:#E1DFDD;
+  --sh:0 4px 20px rgba(0,0,0,0.10);
+}
+body{font-family:'IBM Plex Sans Condensed',sans-serif;background:var(--bg);color:var(--mar);min-height:100vh}
+
+/* ── HEADER ── */
+.site-header{
+  background:linear-gradient(135deg,var(--cel),var(--fuc));
+  color:#fff;padding:16px 22px;
+  display:flex;align-items:center;gap:14px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.15);
+}
+.site-header .logo{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.site-header h1{font-family:'Russo One',sans-serif;font-size:18px;line-height:1.1}
+.site-header p{font-size:12px;opacity:.85;margin-top:2px}
+.badge{margin-left:auto;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:5px 14px;font-family:'Russo One',sans-serif;font-size:11px;letter-spacing:.7px;flex-shrink:0}
+
+/* ── PROGRESS / NAV ── */
+.outer{max-width:1080px;margin:0 auto;padding:24px 16px 60px}
+.progress-bar{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.prog-step{
+  flex:1;min-width:140px;
+  background:var(--wh);border:2px solid #ddd;
+  border-radius:12px;padding:11px 14px;
+  cursor:pointer;transition:all .2s;text-align:center;
+}
+.prog-step:hover{border-color:var(--cel);transform:translateY(-2px)}
+.prog-step.active{background:var(--mar);border-color:var(--mar);color:#fff}
+.prog-step.done{background:var(--vrd);border-color:var(--vrd);color:#fff}
+.prog-num{font-family:'Russo One',sans-serif;font-size:16px;display:block;margin-bottom:2px}
+.prog-label{font-size:11px;font-weight:700;letter-spacing:.4px}
+
+/* ── PAGE INTRO ── */
+.page-intro{background:var(--wh);border-radius:16px;padding:18px 22px;box-shadow:var(--sh);margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.pi-icon{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--cel),var(--fuc));color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;font-family:'Russo One',sans-serif}
+.pi-text h2{font-family:'Russo One',sans-serif;font-size:18px}
+.pi-text p{font-size:13px;color:#666;line-height:1.5;margin-top:3px}
+
+/* ── SECTION ── */
+.section{display:none;animation:fadeIn .3s ease}
+.section.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── STEP CARD ── */
+.step-card{
+  background:var(--wh);border-radius:16px;
+  padding:0;margin-bottom:18px;
+  box-shadow:var(--sh);overflow:hidden;
+}
+.step-head{
+  background:linear-gradient(135deg,var(--cel),#5ac9fc);
+  color:#fff;padding:14px 22px;
+  display:flex;align-items:center;gap:12px;
+}
+.step-head.fuc{background:linear-gradient(135deg,var(--fuc),#f04ea0)}
+.step-head.pur{background:linear-gradient(135deg,var(--pur),#9264bf)}
+.step-head.vrd{background:linear-gradient(135deg,var(--vrd),#0ea672)}
+.step-head .num{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Russo One',sans-serif;font-size:16px;
+  flex-shrink:0;border:2px solid rgba(255,255,255,.4);
+}
+.step-head h3{font-family:'Russo One',sans-serif;font-size:16px;line-height:1.1}
+.step-head p{font-size:12px;opacity:.85;margin-top:2px}
+.step-body{padding:18px 22px}
+
+/* ── WORD SIMULATION ── */
+.word-app{
+  background:var(--word-bg);
+  border:1px solid #ccc;border-radius:8px;
+  overflow:hidden;font-family:'Segoe UI',Tahoma,sans-serif;
+  font-size:12px;color:#222;
+  margin:14px 0;box-shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+.word-titlebar{
+  background:var(--word-blue);color:#fff;
+  padding:6px 12px;font-size:11px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.word-titlebar .actions{display:flex;gap:6px}
+.word-titlebar .actions span{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.3);display:inline-block}
+
+/* Tabs */
+.word-tabs{
+  background:var(--word-bg);
+  display:flex;align-items:center;
+  border-bottom:1px solid #d0cfcf;
+  padding:0 8px;
+  gap:0;overflow-x:auto;scrollbar-width:thin;
+}
+.word-tab{
+  padding:7px 14px;font-size:11px;font-weight:600;
+  border-bottom:3px solid transparent;
+  cursor:pointer;color:#444;white-space:nowrap;
+  transition:all .15s;
+}
+.word-tab:hover{background:#fff}
+.word-tab.active{
+  background:#fff;color:var(--word-blue);
+  border-bottom-color:var(--word-blue);
+  font-weight:700;
+}
+
+/* Ribbon */
+.word-ribbon{
+  background:#fff;
+  padding:8px 10px;
+  display:flex;gap:0;
+  border-bottom:1px solid #d0cfcf;
+  min-height:78px;overflow-x:auto;
+  scrollbar-width:thin;
+}
+.ribbon-group{
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 10px;border-right:1px solid #e0e0e0;
+  flex-shrink:0;min-width:70px;
+}
+.ribbon-group:last-child{border-right:none}
+.ribbon-group-content{display:flex;align-items:flex-start;gap:4px;flex:1;padding:2px 0 4px;flex-wrap:wrap;justify-content:center;max-width:200px}
+.ribbon-group-label{
+  font-size:9px;color:#666;
+  text-align:center;
+  border-top:1px solid #f0f0f0;
+  padding-top:3px;margin-top:auto;
+  width:100%;
+}
+.btn-ribbon{
+  background:#fff;border:1px solid transparent;
+  border-radius:3px;cursor:pointer;
+  padding:4px 6px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  min-width:32px;font-size:10px;color:#222;
+  transition:all .15s;font-family:inherit;
+  position:relative;
+}
+.btn-ribbon:hover{background:#eaf3fc;border-color:#b8dff8}
+.btn-ribbon.big{padding:4px 8px;min-width:44px}
+.btn-ribbon .icon{font-size:18px;line-height:1;margin-bottom:2px}
+.btn-ribbon .icon.small{font-size:14px}
+.btn-ribbon .label{font-size:9px;line-height:1.1;text-align:center}
+.btn-ribbon .lbl-2{font-size:9px;line-height:1.1;text-align:center;max-width:55px}
+.btn-ribbon.row{flex-direction:row;gap:5px;padding:3px 7px}
+
+/* Highlight pulsante */
+.btn-ribbon.highlight,.word-tab.highlight{
+  animation:pulse 1.4s infinite;
+  z-index:5;position:relative;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(230,50,137,.6),inset 0 0 0 2px var(--fuc);background:#FFE8F1}
+  50%{box-shadow:0 0 0 8px rgba(230,50,137,0);inset 0 0 0 2px var(--fuc)}
+}
+.word-tab.highlight{
+  background:#FFE8F1!important;color:var(--fuc)!important;
+  border-bottom-color:var(--fuc)!important;
+  animation:pulse 1.4s infinite;
+}
+
+/* Arrow pointer animado */
+.arrow-pointer{
+  position:absolute;
+  font-size:32px;color:var(--fuc);
+  animation:bounceArrow .8s ease-in-out infinite alternate;
+  pointer-events:none;z-index:6;
+  filter:drop-shadow(0 2px 4px rgba(230,50,137,.5));
+}
+@keyframes bounceArrow{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+
+/* Document area */
+.word-doc{
+  background:#fff;padding:24px 30px;
+  min-height:240px;
+  font-family:'Times New Roman',serif;
+  font-size:13px;line-height:1.6;color:#222;
+  margin:14px;border:1px solid #e0e0e0;
+  box-shadow:0 1px 3px rgba(0,0,0,0.05);
+  position:relative;
+}
+.word-doc.has-border{border:3px double var(--cel);padding:20px 26px}
+.word-doc.with-pgborder::before{
+  content:'';position:absolute;inset:8px;
+  border:2px dashed var(--cel);border-radius:4px;pointer-events:none;
+}
+
+.docline{margin:6px 0}
+.center{text-align:center}
+
+/* Steps list */
+.steps-list{
+  background:#FFFBE6;border:2px solid var(--amb);
+  border-radius:12px;padding:16px 20px;margin:14px 0;
+}
+.steps-list .sl-title{
+  font-family:'Russo One',sans-serif;font-size:13px;
+  color:var(--mar);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.steps-list .sl-title .ico{
+  background:var(--amb);width:26px;height:26px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+}
+.steps-list ol{padding-left:30px}
+.steps-list ol li{font-size:14px;line-height:1.7;margin:5px 0;font-weight:500}
+.steps-list ol li b{color:var(--fuc);font-weight:700}
+.steps-list ol li .word-key{
+  background:#fff;border:1.5px solid var(--cel);color:var(--word-blue);
+  padding:1px 7px;border-radius:4px;font-size:12px;font-weight:700;
+  font-family:'Segoe UI',sans-serif;display:inline-block;
+}
+
+/* Try it button */
+.try-section{
+  background:linear-gradient(135deg,#F0FDF4,#E8FAF0);
+  border:2px solid #86efac;border-radius:12px;
+  padding:14px 18px;margin:14px 0;text-align:center;
+}
+.try-section h4{font-family:'Russo One',sans-serif;font-size:14px;color:var(--vrd);margin-bottom:6px}
+.try-section p{font-size:13px;color:#1e6b4d;line-height:1.5;margin-bottom:8px}
+.btn-try{
+  background:var(--vrd);border:none;color:#fff;
+  padding:8px 22px;border-radius:99px;
+  font-family:'Russo One',sans-serif;font-size:12px;
+  cursor:pointer;transition:transform .15s;letter-spacing:.4px;
+}
+.btn-try:hover{transform:translateY(-1px);background:#047857}
+
+/* TIP */
+.tip-wrobit{
+  background:var(--mar);color:#fff;
+  border-radius:12px;padding:14px 18px;margin:14px 0;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.tip-wrobit .ico{
+  background:var(--cel);width:40px;height:40px;
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.tip-wrobit h5{font-family:'Russo One',sans-serif;font-size:13px;color:var(--cel);margin-bottom:4px}
+.tip-wrobit p{font-size:13px;line-height:1.5}
+
+/* Navigation buttons */
+.nav-buttons{display:flex;gap:10px;justify-content:space-between;margin-top:24px}
+.btn-nav{
+  background:var(--wh);border:2px solid #ddd;
+  border-radius:99px;padding:10px 22px;
+  font-family:'Russo One',sans-serif;font-size:12px;
+  cursor:pointer;transition:all .15s;
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--mar);
+}
+.btn-nav:hover:not(:disabled){border-color:var(--cel);color:var(--cel)}
+.btn-nav:disabled{opacity:.4;cursor:not-allowed}
+.btn-nav.primary{
+  background:linear-gradient(135deg,var(--cel),var(--fuc));
+  color:#fff;border-color:transparent;
+  box-shadow:0 4px 12px rgba(230,50,137,.25);
+}
+.btn-nav.primary:hover{transform:translateY(-1px)}
+
+/* Page selector preview */
+.proj-preview{
+  background:var(--wh);border-radius:16px;
+  padding:20px;margin-bottom:18px;box-shadow:var(--sh);
+}
+.proj-preview h3{font-family:'Russo One',sans-serif;font-size:15px;color:var(--mar);margin-bottom:12px}
+.preview-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:600px){.preview-grid{grid-template-columns:repeat(4,1fr)}}
+.prev-card{
+  background:linear-gradient(135deg,#fafbff,#f0f4f9);
+  border:2px solid #e0e0e0;border-radius:12px;
+  padding:12px 8px;text-align:center;cursor:pointer;
+  transition:all .2s;
+}
+.prev-card:hover{border-color:var(--cel);transform:translateY(-3px)}
+.prev-card .pc-emoji{font-size:32px;display:block;margin-bottom:4px}
+.prev-card h4{font-family:'Russo One',sans-serif;font-size:11px;color:var(--mar);margin-bottom:3px}
+.prev-card p{font-size:10px;color:#888;line-height:1.3}
+.prev-card .pc-tools{font-size:9px;color:var(--cel);font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.3px}
+
+/* Visual tabla preview */
+.tabla-mock{border-collapse:collapse;width:100%;max-width:480px;margin:8px auto;font-size:11px}
+.tabla-mock td,.tabla-mock th{border:1px solid #c0c0c0;padding:5px 8px;text-align:center}
+.tabla-mock th{background:var(--cel);color:#fff;font-weight:700}
+.tabla-mock tr:nth-child(even) td{background:#f5f5f5}
+
+/* Columnas mock */
+.col-mock{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:11px;line-height:1.5;background:#fff;padding:12px;border:1px solid #e0e0e0;border-radius:6px;margin:8px 0}
+.col-mock ul{list-style:none}
+.col-mock ul li{padding:2px 0;font-size:11px}
+
+@media(max-width:560px){
+  .word-ribbon{flex-wrap:nowrap}
+  .word-doc{padding:16px}
+  .preview-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="logo">&#x1F916;</div>
+  <div>
+    <h1>Visual Project Guide</h1>
+    <p>Resource 27 &middot; How to Create Your School Survival Guide in Word</p>
+  </div>
+  <div class="badge">RESOURCE 27</div>
+</div>
+
+<div class="outer">
+
+  <!-- PROGRESS NAV -->
+  <div class="progress-bar" id="progressBar">
+    <div class="prog-step active" data-step="0" onclick="goToStep(0)">
+      <span class="prog-num">🏠</span>
+      <span class="prog-label">HOME</span>
+    </div>
+    <div class="prog-step" data-step="1" onclick="goToStep(1)">
+      <span class="prog-num">1</span>
+      <span class="prog-label">COVER</span>
+    </div>
+    <div class="prog-step" data-step="2" onclick="goToStep(2)">
+      <span class="prog-num">2</span>
+      <span class="prog-label">SCHEDULE</span>
+    </div>
+    <div class="prog-step" data-step="3" onclick="goToStep(3)">
+      <span class="prog-num">3</span>
+      <span class="prog-label">TIPS</span>
+    </div>
+    <div class="prog-step" data-step="4" onclick="goToStep(4)">
+      <span class="prog-num">4</span>
+      <span class="prog-label">FACTS</span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       STEP 0 — INTRO
+  ════════════════════════════════════════ -->
+  <div class="section show" id="sec-0">
+    <div class="page-intro">
+      <div class="pi-icon">📚</div>
+      <div class="pi-text">
+        <h2>Hello! Let's create your School Survival Guide</h2>
+        <p>A 4-page Word document with your best tips for surviving the school year. In this visual guide I show you STEP by STEP where every button is in Word.</p>
+      </div>
+    </div>
+
+    <div class="proj-preview">
+      <h3>📋 The 4 pages you will create</h3>
+      <div class="preview-grid">
+        <div class="prev-card" onclick="goToStep(1)">
+          <span class="pc-emoji">📕</span>
+          <h4>PAGE 1</h4>
+          <p>Cover page with title, image and border</p>
+          <div class="pc-tools">Format + Image + Borders</div>
+        </div>
+        <div class="prev-card" onclick="goToStep(2)">
+          <span class="pc-emoji">📅</span>
+          <h4>PAGE 2</h4>
+          <p>Your weekly schedule in a table</p>
+          <div class="pc-tools">Tables + Colors</div>
+        </div>
+        <div class="prev-card" onclick="goToStep(3)">
+          <span class="pc-emoji">💡</span>
+          <h4>PAGE 3</h4>
+          <p>Your tips in 2 columns with bullets</p>
+          <div class="pc-tools">Columns + Bullets</div>
+        </div>
+        <div class="prev-card" onclick="goToStep(4)">
+          <span class="pc-emoji">✨</span>
+          <h4>PAGE 4</h4>
+          <p>Fun facts with images</p>
+          <div class="pc-tools">Images + Borders</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-wrobit">
+      <div class="ico">🤖</div>
+      <div>
+        <h5>LET'S START</h5>
+        <p>I'll show you the Word screen just as you'll see it on your computer. When a pink arrow <strong style="color:var(--fuc)">▼</strong> appears, that's the button you need to press. Let's go to the first step!</p>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-nav" disabled>← Back</button>
+      <button class="btn-nav primary" onclick="goToStep(1)">Start page 1: Cover →</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       STEP 1 — COVER PAGE (EXTENDED)
+  ════════════════════════════════════════ -->
+  <div class="section" id="sec-1">
+    <div class="page-intro">
+      <div class="pi-icon" style="background:linear-gradient(135deg,#E63289,#f04ea0)">1</div>
+      <div class="pi-text">
+        <h2>Page 1: The Cover</h2>
+        <p>The cover page contains all the project's information. You're going to create: school name, city, logo (you can upload an image!), subject, topic, members, teacher, and date. All centered with a decorative border.</p>
+      </div>
+    </div>
+
+    <!-- PREVIEW OF FINAL RESULT -->
+    <div class="step-card">
+      <div class="step-head pur">
+        <div class="num">👀</div>
+        <div>
+          <h3>This is what your cover will look like</h3>
+          <p>See how it will look before starting</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="word-doc with-pgborder" style="font-family:'Times New Roman',serif;font-size:11px;line-height:1.6;padding:30px 40px;min-height:500px;text-align:center">
+          <div style="font-size:13px;font-weight:700;letter-spacing:.5px">ELEMENTARY SCHOOL THE UNIVERSE SHINES</div>
+          <div style="font-size:11px;font-style:italic;margin-bottom:16px">Fifth District, Panama City</div>
+
+          <div style="display:inline-block;width:120px;height:90px;background:linear-gradient(135deg,#eaf7ff,#fff0f7);border:2px solid var(--cel);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:38px;margin:14px 0">🏫</div>
+          <div style="font-size:9px;font-style:italic;color:#888;margin-bottom:18px">[School Logo or Image]</div>
+
+          <div style="margin-top:16px;font-weight:700">SUBJECT:</div>
+          <div style="text-decoration:underline;margin-bottom:14px">Natural Sciences</div>
+
+          <div style="font-weight:700">TOPIC:</div>
+          <div style="text-decoration:underline;font-weight:700;margin-bottom:14px">The Solar System and Its Planets</div>
+
+          <div style="font-weight:700">MEMBERS:</div>
+          <div style="text-decoration:underline">Valeria Ramos / 5th Grade B</div>
+          <div style="text-decoration:underline;margin-bottom:14px">Carlos Medina / 5th Grade B</div>
+
+          <div style="font-weight:700">TEACHER:</div>
+          <div style="text-decoration:underline;margin-bottom:14px">Ms. María Torres</div>
+
+          <div style="font-weight:700">DATE:</div>
+          <div style="text-decoration:underline">Panama, July 2026</div>
+        </div>
+        <p style="font-size:12px;color:#888;margin-top:10px;text-align:center"><b>This is what you're going to build step by step 👇</b></p>
+      </div>
+    </div>
+
+    <!-- TASK 1.1: SCHOOL HEADER -->
+    <div class="step-card">
+      <div class="step-head fuc">
+        <div class="num">1</div>
+        <div>
+          <h3>Write the school name and city</h3>
+          <p>It goes at the top of the page, all centered</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px">The <strong>school name</strong> goes in UPPERCASE and bold. Below it, write the district and city in normal text.</p>
+
+        <div class="word-app">
+          <div class="word-titlebar">
+            <span>📄 My Guide - Word</span>
+            <div class="actions"><span></span><span></span><span></span></div>
+          </div>
+          <div class="word-tabs">
+            <div class="word-tab active highlight">Home</div>
+            <div class="word-tab">Insert</div>
+            <div class="word-tab">Design</div>
+            <div class="word-tab">Layout</div>
+          </div>
+          <div class="word-ribbon">
+            <div class="ribbon-group" style="position:relative">
+              <div class="ribbon-group-content" style="max-width:180px">
+                <button class="btn-ribbon row highlight"><b>B</b></button>
+                <button class="btn-ribbon row"><i>I</i></button>
+                <button class="btn-ribbon row"><u>U</u></button>
+                <span class="arrow-pointer" style="top:38px;left:8px">⬆</span>
+              </div>
+              <div class="ribbon-group-label">Font</div>
+            </div>
+            <div class="ribbon-group" style="position:relative">
+              <div class="ribbon-group-content" style="max-width:160px">
+                <button class="btn-ribbon row">≡</button>
+                <button class="btn-ribbon row highlight">≡</button>
+                <button class="btn-ribbon row">≡</button>
+                <span class="arrow-pointer" style="top:38px;left:50px">⬆</span>
+              </div>
+              <div class="ribbon-group-label">Paragraph</div>
+            </div>
+          </div>
+          <div class="word-doc">
+            <div class="docline center" style="font-size:14px;font-weight:700;letter-spacing:.5px">ELEMENTARY SCHOOL THE UNIVERSE SHINES</div>
+            <div class="docline center" style="font-size:12px;font-style:italic">Fifth District, Panama City</div>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>Type the school name in <b>UPPERCASE</b></li>
+            <li>Select the text and press <span class="word-key">B</span> to make it bold</li>
+            <li>In the <b>Paragraph</b> group, click the <b>Center</b> button</li>
+            <li>Press <span class="word-key">Enter</span> and type the <b>district and city</b> (also centered)</li>
+            <li>Place the cursor on the city line and press <span class="word-key">I</span> to make it italic</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 1.2: UPLOAD LOGO -->
+    <div class="step-card">
+      <div class="step-head">
+        <div class="num">2</div>
+        <div>
+          <h3>Insert your school's logo</h3>
+          <p>You can upload a real image from your computer!</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px">The logo goes <b>centered</b> below the school name. If you have your school's crest as an image, upload it. If not, you can use a related drawing or icon.</p>
+
+        <div class="word-app">
+          <div class="word-titlebar">
+            <span>📄 My Guide - Word</span>
+            <div class="actions"><span></span><span></span><span></span></div>
+          </div>
+          <div class="word-tabs">
+            <div class="word-tab">Home</div>
+            <div class="word-tab active highlight">Insert</div>
+            <div class="word-tab">Design</div>
+            <div class="word-tab">Layout</div>
+          </div>
+          <div class="word-ribbon">
+            <div class="ribbon-group">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon big"><span class="icon">📄</span><span class="label">Page</span></button>
+              </div>
+              <div class="ribbon-group-label">Pages</div>
+            </div>
+            <div class="ribbon-group" style="position:relative">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon big highlight"><span class="icon">🖼️</span><span class="label">Pictures</span></button>
+                <button class="btn-ribbon big"><span class="icon">🌐</span><span class="lbl-2">Online</span></button>
+                <button class="btn-ribbon big"><span class="icon">▱</span><span class="label">Shapes</span></button>
+                <span class="arrow-pointer" style="top:80px;left:14px">⬆</span>
+              </div>
+              <div class="ribbon-group-label">Illustrations</div>
+            </div>
+          </div>
+          <div class="word-doc">
+            <div class="docline center" style="font-size:11px;font-weight:700">ELEMENTARY SCHOOL THE UNIVERSE SHINES</div>
+            <div class="docline center" style="font-size:10px;font-style:italic;margin-bottom:10px">Fifth District, Panama City</div>
+            <div style="text-align:center;margin:14px 0">
+              <div style="display:inline-block;width:130px;height:100px;background:linear-gradient(135deg,#fff0f7,#e8f7ff);border:2px solid var(--cel);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:42px">🏫</div>
+              <div style="font-size:9px;font-style:italic;color:#888;margin-top:4px">[Your school's logo]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>Place the cursor on a <b>new line</b> below the city</li>
+            <li>Click on the <span class="word-key">Insert</span> tab</li>
+            <li>Click on <span class="word-key">🖼️ Pictures</span> (if you have the logo saved on your computer) or <span class="word-key">🌐 Online</span> (to search the web)</li>
+            <li>Select the image file and press <b>Insert</b></li>
+            <li>Drag the <b>corners</b> to make it the right size (not too big)</li>
+            <li>With the image selected, click the <b>Center</b> button (in the Home tab)</li>
+          </ol>
+        </div>
+
+        <div class="tip-wrobit">
+          <div class="ico">💡</div>
+          <div>
+            <h5>WROBIT'S TIP</h5>
+            <p>Don't have your school logo? You can ask your teacher for it by email, take a photo of the crest on your uniform, or use an image related to the topic (books, backpack, science, etc).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 1.3: SUBJECT AND TOPIC -->
+    <div class="step-card">
+      <div class="step-head">
+        <div class="num">3</div>
+        <div>
+          <h3>Write the subject and topic</h3>
+          <p>The actual project information</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px">After the logo, write the <b>SUBJECT</b> and the <b>TOPIC</b>. The word "SUBJECT:" goes in bold and below it the underlined name of the subject. Same with "TOPIC:" and the topic name.</p>
+
+        <div class="word-doc" style="margin:0 0 14px 0;border-radius:8px">
+          <div style="font-size:11px;font-weight:700;text-align:center">ELEMENTARY SCHOOL THE UNIVERSE SHINES</div>
+          <div style="font-size:10px;font-style:italic;text-align:center;margin-bottom:8px">Fifth District, Panama City</div>
+          <div style="text-align:center;margin:8px 0;font-size:32px">🏫</div>
+          <div style="margin-top:14px;text-align:center">
+            <div style="font-weight:700;font-size:12px">SUBJECT:</div>
+            <div style="text-decoration:underline;font-size:12px;margin-bottom:10px">Natural Sciences</div>
+            <div style="font-weight:700;font-size:12px">TOPIC:</div>
+            <div style="text-decoration:underline;font-weight:700;font-size:13px">The Solar System and Its Planets</div>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>Type <b>SUBJECT:</b> in uppercase and press <span class="word-key">B</span> for bold</li>
+            <li>Press <span class="word-key">Enter</span> and type the subject name</li>
+            <li>Select that name and press <span class="word-key">U</span> to <b>underline it</b></li>
+            <li>Repeat with <b>TOPIC:</b> and the topic name</li>
+            <li>The <b>topic</b> can be larger (size 14-16) and bold to make it stand out</li>
+            <li>Everything must be centered</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 1.4: MEMBERS AND TEACHER -->
+    <div class="step-card">
+      <div class="step-head vrd">
+        <div class="num">4</div>
+        <div>
+          <h3>Add members, teacher and date</h3>
+          <p>Information about who made the project</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px">Follow the same format: <b>MEMBERS:</b> in bold, below the names with grade, all underlined. If you work in pairs, put both names on separate lines.</p>
+
+        <div class="word-doc" style="margin:0 0 14px 0;border-radius:8px">
+          <div style="font-size:11px;text-align:center;color:#aaa">[Header, logo, subject and topic]</div>
+          <div style="border-top:1px dashed #ccc;margin:10px 0;padding-top:10px;text-align:center">
+            <div style="font-weight:700;font-size:12px">MEMBERS:</div>
+            <div style="text-decoration:underline;font-size:11px">Valeria Ramos / 5th Grade B</div>
+            <div style="text-decoration:underline;font-size:11px;margin-bottom:10px">Carlos Medina / 5th Grade B</div>
+
+            <div style="font-weight:700;font-size:12px">TEACHER:</div>
+            <div style="text-decoration:underline;font-size:11px;margin-bottom:10px">Ms. María Torres</div>
+
+            <div style="font-weight:700;font-size:12px">DATE:</div>
+            <div style="text-decoration:underline;font-size:11px">Panama, July 2026</div>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>Type <b>MEMBERS:</b> in bold (or <b>MEMBER:</b> if you work alone)</li>
+            <li>On the next line: <b>Your full name / Your grade</b> (e.g., "Ana López / 5th A")</li>
+            <li>If you have a partner, add them on another line with their name and grade</li>
+            <li>Then <b>TEACHER:</b> and below the name with their title (Ms., Mr., Mrs., Dr.)</li>
+            <li>Finally <b>DATE:</b> and the city + month + year (e.g., "Panama, July 2026")</li>
+            <li>Select the data and underline it with <span class="word-key">U</span></li>
+          </ol>
+        </div>
+
+        <div class="tip-wrobit">
+          <div class="ico">📋</div>
+          <div>
+            <h5>YOUR TEACHER'S TITLE FORMAT</h5>
+            <p><b>Ms.</b> = unmarried/general female · <b>Mrs.</b> = married female · <b>Mr.</b> = male · <b>Dr.</b> = doctorate · <b>Prof.</b> = professor</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 1.5: PAGE BORDER -->
+    <div class="step-card">
+      <div class="step-head pur">
+        <div class="num">5</div>
+        <div>
+          <h3>Add a decorative border</h3>
+          <p>The final touch that makes your cover look professional</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px">A border around the entire page gives it the professional touch. You need to go to the <strong>Design</strong> tab.</p>
+
+        <div class="word-app">
+          <div class="word-titlebar">
+            <span>📄 My Guide - Word</span>
+            <div class="actions"><span></span><span></span><span></span></div>
+          </div>
+          <div class="word-tabs">
+            <div class="word-tab">Home</div>
+            <div class="word-tab">Insert</div>
+            <div class="word-tab active highlight">Design</div>
+            <div class="word-tab">Layout</div>
+          </div>
+          <div class="word-ribbon">
+            <div class="ribbon-group">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon big"><span class="icon">🎨</span><span class="label">Themes</span></button>
+              </div>
+              <div class="ribbon-group-label">Format</div>
+            </div>
+            <div class="ribbon-group" style="position:relative">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon big"><span class="icon">💧</span><span class="lbl-2">Watermark</span></button>
+                <button class="btn-ribbon big"><span class="icon">🎨</span><span class="lbl-2">Page Color</span></button>
+                <button class="btn-ribbon big highlight"><span class="icon">⬚</span><span class="lbl-2">Page Borders</span></button>
+                <span class="arrow-pointer" style="top:80px;right:18px">⬆</span>
+              </div>
+              <div class="ribbon-group-label">Page Background</div>
+            </div>
+          </div>
+          <div class="word-doc with-pgborder">
+            <div class="docline center" style="font-size:10px;font-weight:700;margin-top:14px">ELEMENTARY SCHOOL THE UNIVERSE SHINES</div>
+            <div class="docline center" style="font-size:9px;font-style:italic">Fifth District, Panama City</div>
+            <div style="text-align:center;margin:8px 0;font-size:30px">🏫</div>
+            <div class="docline center" style="font-size:9px"><b>TOPIC:</b> The Solar System</div>
+            <div class="docline center" style="font-size:9px;color:#888">Valeria Ramos · 5th B</div>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>Click on the <span class="word-key">Design</span> tab</li>
+            <li>Find the <span class="word-key">Page Borders</span> button (on the right)</li>
+            <li>A <b>new window</b> opens. In "Setting" choose <b>Box</b></li>
+            <li>In "Style" choose a <b>nice line</b>: double, dotted, wavy</li>
+            <li>In "Color" choose a color that matches your cover</li>
+            <li>In "Apply to:" select <b>This section</b> (so it only appears on the cover)</li>
+            <li>Press <span class="word-key">OK</span></li>
+          </ol>
+        </div>
+
+        <div class="tip-wrobit">
+          <div class="ico">💡</div>
+          <div>
+            <h5>WROBIT'S TIP</h5>
+            <p>If you choose "Apply to: <b>Whole document</b>", the border will appear on ALL pages. To make it only appear on the cover, select <b>"This section"</b>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COVER CHECKLIST -->
+    <div class="step-card">
+      <div class="step-head" style="background:linear-gradient(135deg,#059669,#10B981)">
+        <div class="num">✓</div>
+        <div>
+          <h3>Cover page checklist</h3>
+          <p>Make sure you have everything before moving to page 2</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div style="background:#F0FDF4;border:2px solid #86efac;border-radius:12px;padding:14px 18px">
+          <p style="font-size:13px;line-height:2;color:var(--mar)">
+            ☐ Full school name in <b>UPPERCASE</b> and centered<br>
+            ☐ District and city below, in italics<br>
+            ☐ <b>Logo or image</b> of the school centered<br>
+            ☐ <b>SUBJECT:</b> and the subject name<br>
+            ☐ <b>TOPIC:</b> of the project (larger and bold)<br>
+            ☐ <b>MEMBER(S):</b> with full name and grade<br>
+            ☐ <b>TEACHER:</b> with their title (Ms., Mr., etc.)<br>
+            ☐ <b>DATE:</b> with city, month and year<br>
+            ☐ <b>Decorative border</b> around the page
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-nav" onclick="goToStep(0)">← Home</button>
+      <button class="btn-nav primary" onclick="goToStep(2)">Next: Page 2 (Schedule) →</button>
+    </div>
+  </div>
+
+
+    <!-- ════════════════════════════════════════
+       STEP 2 — SCHEDULE
+  ════════════════════════════════════════ -->
+  <div class="section" id="sec-2">
+    <div class="page-intro">
+      <div class="pi-icon" style="background:linear-gradient(135deg,#44BCF9,#5ac9fc)">2</div>
+      <div class="pi-text">
+        <h2>Page 2: Your Weekly Schedule</h2>
+        <p>You will create a table with the days of the week and your subjects. You'll learn how to format it nicely with colors.</p>
+      </div>
+    </div>
+
+    <!-- TASK 2.1: CREAR TABLA -->
+    <div class="step-card">
+      <div class="step-head">
+        <div class="num">1</div>
+        <div>
+          <h3>Create the table</h3>
+          <p>A table with 6 columns and 7 rows</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px">You need <strong>6 columns</strong> (Time + 5 days) and <strong>7 rows</strong> (1 header + 6 time slots).</p>
+
+        <div class="word-app">
+          <div class="word-titlebar">
+            <span>📄 My Guide - Word</span>
+            <div class="actions"><span></span><span></span><span></span></div>
+          </div>
+          <div class="word-tabs">
+            <div class="word-tab">Home</div>
+            <div class="word-tab active highlight">Insert</div>
+            <div class="word-tab">Design</div>
+            <div class="word-tab">Page Layout</div>
+          </div>
+          <div class="word-ribbon">
+            <div class="ribbon-group">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon big"><span class="icon">📄</span><span class="label">Page</span></button>
+              </div>
+              <div class="ribbon-group-label">Pages</div>
+            </div>
+            <div class="ribbon-group" style="position:relative">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon big highlight"><span class="icon">⊞</span><span class="label">Table</span></button>
+                <span class="arrow-pointer" style="top:80px;left:14px">⬆</span>
+              </div>
+              <div class="ribbon-group-label">Tables</div>
+            </div>
+            <div class="ribbon-group">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon big"><span class="icon">🖼️</span><span class="label">Images</span></button>
+              </div>
+              <div class="ribbon-group-label">Illustrations</div>
+            </div>
+          </div>
+          <div class="word-doc">
+            <div style="font-size:14px;font-weight:700;text-align:center;margin-bottom:14px;color:var(--mar)">MI SCHEDULE SEMANAL</div>
+            <table class="tabla-mock">
+              <tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+              <tr><td>7:00</td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>8:00</td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>9:00</td><td></td><td></td><td></td><td></td><td></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>Click the <span class="word-key">Insert</span> tab</li>
+            <li>Click on the <span class="word-key">⊞ Table</span> button</li>
+            <li>A <b>grid</b> appears. Move the mouse to select <b>6 × 7</b></li>
+            <li>Click and the table appears automatically on your page</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 2.2: LLENAR -->
+    <div class="step-card">
+      <div class="step-head">
+        <div class="num">2</div>
+        <div>
+          <h3>Fill in the table</h3>
+          <p>Write the days, times and your subjects</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px">Click inside each cell and type. To move between cells, use <strong>Tab</strong> or the keyboard arrows.</p>
+
+        <table class="tabla-mock" style="max-width:100%;font-size:12px">
+          <tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr>
+          <tr><td><b>7:00</b></td><td>Spanish</td><td>Math</td><td>Science</td><td>Math</td><td>English</td></tr>
+          <tr><td><b>8:00</b></td><td>Math</td><td>English</td><td>Social Studies</td><td>Religion</td><td>Math</td></tr>
+          <tr><td><b>9:00</b></td><td colspan="5" style="background:#fff8e6;font-style:italic">BREAK</td></tr>
+          <tr><td><b>10:00</b></td><td>English</td><td>Science</td><td>Math</td><td>Spanish</td><td>Social Studies</td></tr>
+          <tr><td><b>11:00</b></td><td>Art</td><td>P.E.</td><td>Music</td><td>Computers</td><td>P.E.</td></tr>
+        </table>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>In the <b>first row</b> write: Time, Monday, Tuesday, Wednesday, Thursday, Friday</li>
+            <li>In the <b>first column</b> put the times: 7:00, 8:00, 9:00, etc.</li>
+            <li>Fill each cell with the <b>subject</b> you have that day at that time</li>
+            <li>Si tienes recreo o no hay clase, escribe "Recreo" o déjalo vacío</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 2.3: FORMATO -->
+    <div class="step-card">
+      <div class="step-head pur">
+        <div class="num">3</div>
+        <div>
+          <h3>Add color to the table</h3>
+          <p>A table with color looks much better</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px">When you click inside a table, <strong>2 new tabs</strong> appear: "Table Design" and "Layout". They only appear when you're inside a table!</p>
+
+        <div class="word-app">
+          <div class="word-titlebar">
+            <span>📄 My Guide - Word</span>
+            <div class="actions"><span></span><span></span><span></span></div>
+          </div>
+          <div class="word-tabs">
+            <div class="word-tab">Home</div>
+            <div class="word-tab">Insert</div>
+            <div class="word-tab" style="color:#888">|</div>
+            <div class="word-tab" style="background:#fff3cc;color:#a87800;font-size:10px">▼ Table Tools</div>
+            <div class="word-tab active highlight">Table Design</div>
+            <div class="word-tab">Layout</div>
+          </div>
+          <div class="word-ribbon">
+            <div class="ribbon-group" style="position:relative">
+              <div class="ribbon-group-content" style="max-width:280px">
+                <div style="display:flex;gap:3px">
+                  <div style="width:42px;height:32px;border:1.5px solid #ccc;border-radius:3px;background:linear-gradient(to bottom,#fff 50%,#f5f5f5 50%)"></div>
+                  <div style="width:42px;height:32px;border:1.5px solid var(--fuc);border-radius:3px;background:linear-gradient(to bottom,var(--cel) 30%,#f5f5f5 30%);animation:pulse 1.4s infinite"></div>
+                  <div style="width:42px;height:32px;border:1.5px solid #ccc;border-radius:3px;background:linear-gradient(to bottom,var(--vrd) 30%,#fff 30%)"></div>
+                  <div style="width:42px;height:32px;border:1.5px solid #ccc;border-radius:3px;background:linear-gradient(to bottom,var(--fuc) 30%,#fff 30%)"></div>
+                </div>
+                <span class="arrow-pointer" style="top:38px;left:55px">⬆</span>
+              </div>
+              <div class="ribbon-group-label">Table Styles</div>
+            </div>
+            <div class="ribbon-group">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon big"><span class="icon">🎨</span><span class="lbl-2">Shading</span></button>
+                <button class="btn-ribbon big"><span class="icon">⬚</span><span class="lbl-2">Borders</span></button>
+              </div>
+              <div class="ribbon-group-label">Format</div>
+            </div>
+          </div>
+          <div class="word-doc">
+            <div style="font-size:13px;font-weight:700;text-align:center;margin-bottom:10px;color:var(--mar)">MI SCHEDULE SEMANAL</div>
+            <table class="tabla-mock">
+              <tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr>
+              <tr><td>7:00</td><td>Spanish</td><td>Math</td><td>Science</td><td>Math</td><td>English</td></tr>
+              <tr><td>8:00</td><td>Math</td><td>English</td><td>Social Studies</td><td>Religion</td><td>Math</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>Click <b>inside</b> any cell of your table</li>
+            <li>The <span class="word-key">Table Design</span> tab appears at the top — click it</li>
+            <li>Verás los <b>Table Styles</b>: muchas opciones con colores predefinidos</li>
+            <li>Click on any style and the table changes automatically</li>
+            <li>To change it manually, select the first row and press <span class="word-key">🎨 Shading</span> to choose a color</li>
+          </ol>
+        </div>
+
+        <div class="tip-wrobit">
+          <div class="ico">💡</div>
+          <div>
+            <h5>WROBIT TIP</h5>
+            <p>To center your table on the page: <b>right-click</b> on the table → <b>Table Properties</b> → under "Alignment" choose <b>Center</b>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-nav" onclick="goToStep(1)">← Page 1</button>
+      <button class="btn-nav primary" onclick="goToStep(3)">Next: Page 3 (Tips) →</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       STEP 3 — TIPS EN COLUMNAS
+  ════════════════════════════════════════ -->
+  <div class="section" id="sec-3">
+    <div class="page-intro">
+      <div class="pi-icon" style="background:linear-gradient(135deg,#7B4FA0,#9264bf)">3</div>
+      <div class="pi-text">
+        <h2>Page 3: Tips in 2 Columns</h2>
+        <p>Your best tips written like a magazine, in 2 columns, with nice bullets.</p>
+      </div>
+    </div>
+
+    <!-- TASK 3.1: ESCRIBIR -->
+    <div class="step-card">
+      <div class="step-head">
+        <div class="num">1</div>
+        <div>
+          <h3>Write your tips</h3>
+          <p>First the text, then we format it</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px">Start by writing the title and then your tips, one per line. Try to have between <strong>8 and 12 tips</strong>.</p>
+
+        <div class="word-doc" style="margin:14px 0;border-radius:8px">
+          <div style="font-size:14px;font-weight:700;text-align:center;color:var(--mar)">MY 10 SURVIVAL TIPS</div>
+          <div style="font-size:11px;line-height:1.7;margin-top:10px;color:#333">
+            Always carry an extra pencil<br>
+            Review your notes 5 minutes before the test<br>
+            Pack all your books in your backpack the night before<br>
+            Drink water throughout the day<br>
+            Ask questions when you don't understand something<br>
+            Make friends in class, not just at recess<br>
+            Write down your homework in a planner<br>
+            Sleep 8 hours every night<br>
+            Eat a good breakfast before going to school<br>
+            Be kind to everyone
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>First write the <b>title</b>: "MY 10 SURVIVAL TIPS"</li>
+            <li>Press <span class="word-key">Enter</span> to go to the next line</li>
+            <li>Write your tips, one per line (press Enter between each one)</li>
+            <li>Try to have <b>8 to 12 tips</b> to fill the page nicely</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 3.2: VIÑETAS -->
+    <div class="step-card">
+      <div class="step-head fuc">
+        <div class="num">2</div>
+        <div>
+          <h3>Add bullets to the list</h3>
+          <p>Those little dots at the start of each tip</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="word-app">
+          <div class="word-titlebar">
+            <span>📄 My Guide - Word</span>
+            <div class="actions"><span></span><span></span><span></span></div>
+          </div>
+          <div class="word-tabs">
+            <div class="word-tab active highlight">Home</div>
+            <div class="word-tab">Insert</div>
+            <div class="word-tab">Design</div>
+            <div class="word-tab">Page Layout</div>
+          </div>
+          <div class="word-ribbon">
+            <div class="ribbon-group">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon row"><b>N</b></button>
+                <button class="btn-ribbon row"><i>K</i></button>
+              </div>
+              <div class="ribbon-group-label">Font</div>
+            </div>
+            <div class="ribbon-group" style="position:relative">
+              <div class="ribbon-group-content" style="max-width:200px">
+                <button class="btn-ribbon row highlight" title="Viñetas">≡•</button>
+                <button class="btn-ribbon row" title="Numerada">1.≡</button>
+                <button class="btn-ribbon row" title="Multinivel">≡≡</button>
+                <button class="btn-ribbon row">⬛</button>
+                <button class="btn-ribbon row">≡</button>
+                <button class="btn-ribbon row">≡</button>
+                <span class="arrow-pointer" style="top:38px;left:8px">⬆</span>
+              </div>
+              <div class="ribbon-group-label">Paragraph</div>
+            </div>
+          </div>
+          <div class="word-doc">
+            <div style="font-size:13px;font-weight:700;text-align:center;color:var(--mar);margin-bottom:8px">MY 10 SURVIVAL TIPS</div>
+            <ul style="list-style:none;padding-left:14px;font-size:11px;line-height:1.7;color:#333">
+              <li><span style="color:var(--fuc);font-weight:700">▸</span> Always carry an extra pencil</li>
+              <li><span style="color:var(--fuc);font-weight:700">▸</span> Repasa tus apuntes antes del examen</li>
+              <li><span style="color:var(--fuc);font-weight:700">▸</span> Drink water throughout the day</li>
+              <li><span style="color:var(--fuc);font-weight:700">▸</span> Ask questions when you don't understand something</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li><b>Select</b> all your tips with the mouse (without the title)</li>
+            <li>In the <span class="word-key">Home</span> tab, find the <b>Paragraph</b> group</li>
+            <li>Click the <span class="word-key">≡• Bullets</span> button</li>
+            <li>To change the type, click the <b>small arrow ▾</b> next to the button</li>
+            <li>Choose the bullet you like most: dot, arrow, checkmark, star ⭐</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 3.3: COLUMNAS -->
+    <div class="step-card">
+      <div class="step-head pur">
+        <div class="num">3</div>
+        <div>
+          <h3>Divide everything into 2 columns</h3>
+          <p>The trick to make it look like a magazine</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px"><strong>Be careful!</strong> Do not select the title, only the tips. If you select everything, even the title will end up squeezed into a column.</p>
+
+        <div class="word-app">
+          <div class="word-titlebar">
+            <span>📄 My Guide - Word</span>
+            <div class="actions"><span></span><span></span><span></span></div>
+          </div>
+          <div class="word-tabs">
+            <div class="word-tab">Home</div>
+            <div class="word-tab">Insert</div>
+            <div class="word-tab">Design</div>
+            <div class="word-tab active highlight">Page Layout</div>
+          </div>
+          <div class="word-ribbon">
+            <div class="ribbon-group" style="position:relative">
+              <div class="ribbon-group-content" style="max-width:240px">
+                <button class="btn-ribbon big"><span class="icon">📐</span><span class="lbl-2">Margins</span></button>
+                <button class="btn-ribbon big"><span class="icon">📄</span><span class="lbl-2">Orientation</span></button>
+                <button class="btn-ribbon big"><span class="icon">📋</span><span class="lbl-2">Size</span></button>
+                <button class="btn-ribbon big highlight"><span class="icon">▦</span><span class="lbl-2">Columns</span></button>
+                <span class="arrow-pointer" style="top:80px;right:14px">⬆</span>
+              </div>
+              <div class="ribbon-group-label">Page Setup</div>
+            </div>
+          </div>
+          <div class="word-doc">
+            <div style="font-size:13px;font-weight:700;text-align:center;color:var(--mar);margin-bottom:10px">MY 10 SURVIVAL TIPS</div>
+            <div class="col-mock">
+              <ul>
+                <li><span style="color:var(--fuc)">▸</span> Always carry extra pencil</li>
+                <li><span style="color:var(--fuc)">▸</span> Review before the test</li>
+                <li><span style="color:var(--fuc)">▸</span> Drink plenty of water</li>
+                <li><span style="color:var(--fuc)">▸</span> Ask your questions</li>
+                <li><span style="color:var(--fuc)">▸</span> Make friends</li>
+              </ul>
+              <ul>
+                <li><span style="color:var(--fuc)">▸</span> Write down homework</li>
+                <li><span style="color:var(--fuc)">▸</span> Sleep 8 hours</li>
+                <li><span style="color:var(--fuc)">▸</span> Eat a good breakfast</li>
+                <li><span style="color:var(--fuc)">▸</span> Be kind</li>
+                <li><span style="color:var(--fuc)">▸</span> Always smile</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:2px dashed var(--fuc);border-radius:10px;padding:12px;margin:14px 0;text-align:center;font-size:12px;line-height:1.6">
+          <b style="color:var(--fuc)">Menu that appears:</b><br>
+          ☐ One &nbsp;<b style="background:var(--fuc);color:#fff;padding:2px 8px;border-radius:4px">☑ Two ←</b>&nbsp; ☐ Three &nbsp; ☐ Left &nbsp; ☐ Right
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li><b>Select</b> ONLY the tips (without the title)</li>
+            <li>Click the <span class="word-key">Page Layout</span> tab</li>
+            <li>Click the <span class="word-key">▦ Columns</span> button</li>
+            <li>In the menu that appears, choose <span class="word-key">Two</span></li>
+            <li>Done! Word automatically divides your tips into 2 columns</li>
+          </ol>
+        </div>
+
+        <div class="tip-wrobit">
+          <div class="ico">💡</div>
+          <div>
+            <h5>WROBIT TIP</h5>
+            <p>If one column is too long and the other too short, place your cursor at the end of the last tip in the long column and go to <b>Page Layout → Breaks → Column</b>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-nav" onclick="goToStep(2)">← Página 2</button>
+      <button class="btn-nav primary" onclick="goToStep(4)">Next: Page 4 (Facts) →</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       STEP 4 — FACTS CURIOSOS
+  ════════════════════════════════════════ -->
+  <div class="section" id="sec-4">
+    <div class="page-intro">
+      <div class="pi-icon" style="background:linear-gradient(135deg,#059669,#0ea672)">4</div>
+      <div class="pi-text">
+        <h2>Page 4: Fun Facts with Images</h2>
+        <p>Amazing facts with images beside them, each framed to look like a card.</p>
+      </div>
+    </div>
+
+    <!-- TASK 4.1: ESCRIBIR FACTS -->
+    <div class="step-card">
+      <div class="step-head">
+        <div class="num">1</div>
+        <div>
+          <h3>Write 3 or 4 fun facts</h3>
+          <p>Amazing facts about school or learning</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="word-doc" style="margin:0 0 14px 0;border-radius:8px">
+          <div style="font-size:14px;font-weight:700;text-align:center;color:var(--mar);margin-bottom:14px">FACTS CURIOSOS QUE NO SABÍAS</div>
+          <div style="font-size:11px;line-height:1.7;color:#333">
+            <p style="margin:8px 0"><b>1.</b> The human brain can store 2.5 million gigabytes of information — more than any computer.</p>
+            <p style="margin:8px 0"><b>2.</b> Reading 20 minutes a day equals 1.8 million words per year.</p>
+            <p style="margin:8px 0"><b>3.</b> Writing by hand helps you remember better than typing on a computer.</p>
+            <p style="margin:8px 0"><b>4.</b> The smell of old books can make you happy — it's been proven.</p>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>EJEMPLOS DE FACTS</div>
+          <ol>
+            <li>Write <b>3 or 4</b> surprising facts</li>
+            <li>They can be about the body, studying, books, nature...</li>
+            <li>Number them: 1, 2, 3, 4</li>
+            <li>Each fact should be <b>short</b> (1-2 sentences)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 4.2: INSERTAR IMAGEN -->
+    <div class="step-card">
+      <div class="step-head">
+        <div class="num">2</div>
+        <div>
+          <h3>Add an image to each fact</h3>
+          <p>A related image beside the text</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="word-app">
+          <div class="word-titlebar">
+            <span>📄 My Guide - Word</span>
+            <div class="actions"><span></span><span></span><span></span></div>
+          </div>
+          <div class="word-tabs">
+            <div class="word-tab">Home</div>
+            <div class="word-tab active highlight">Insert</div>
+            <div class="word-tab">Design</div>
+          </div>
+          <div class="word-ribbon">
+            <div class="ribbon-group">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon big"><span class="icon">⊞</span><span class="label">Table</span></button>
+              </div>
+              <div class="ribbon-group-label">Tables</div>
+            </div>
+            <div class="ribbon-group" style="position:relative">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon big highlight"><span class="icon">🖼️</span><span class="label">Images</span></button>
+                <button class="btn-ribbon big"><span class="icon">🌐</span><span class="lbl-2">Online</span></button>
+                <span class="arrow-pointer" style="top:80px;left:14px">⬆</span>
+              </div>
+              <div class="ribbon-group-label">Illustrations</div>
+            </div>
+          </div>
+          <div class="word-doc">
+            <div style="font-size:13px;font-weight:700;text-align:center;color:var(--mar);margin-bottom:10px">FACTS CURIOSOS</div>
+            <div style="display:flex;align-items:center;gap:12px;border:1px solid #ddd;border-radius:6px;padding:8px;margin:6px 0">
+              <div style="font-size:32px">🧠</div>
+              <div style="font-size:11px;line-height:1.5"><b>1.</b> The human brain can store 2.5 million gigabytes.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;border:1px solid #ddd;border-radius:6px;padding:8px;margin:6px 0">
+              <div style="font-size:32px">📖</div>
+              <div style="font-size:11px;line-height:1.5"><b>2.</b> Reading 20 min a day = 1.8 million words per year.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>Place the <b>cursor</b> at the start of the first fact</li>
+            <li>Pestaña <span class="word-key">Insert</span> → <span class="word-key">🖼️ Imágenes</span></li>
+            <li>Search for words like "brain", "book", "pencil" based on your fact</li>
+            <li>Choose an image and press <b>Insert</b></li>
+            <li>Repeat for each fact (3 or 4 images total)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 4.3: AJUSTAR IMAGEN -->
+    <div class="step-card">
+      <div class="step-head fuc">
+        <div class="num">3</div>
+        <div>
+          <h3>⚠️ IMPORTANT! Adjust image wrapping</h3>
+          <p>Without this, images look messy and disorganized</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p style="font-size:14px;line-height:1.6;margin-bottom:10px">When you insert an image, Word places it "<b>inline</b>" and it looks bad. You need to change its wrapping so the text flows around it.</p>
+
+        <div style="background:#FFF8E6;border:2px solid var(--amb);border-radius:10px;padding:14px;margin:12px 0">
+          <div style="font-size:12px;font-weight:700;color:var(--mar);margin-bottom:8px">When you click on the image, this button appears beside it:</div>
+          <div style="display:flex;align-items:center;gap:14px;background:#fff;padding:10px;border-radius:8px">
+            <div style="font-size:36px">🖼️</div>
+            <div style="font-size:24px;color:var(--fuc);animation:pulse 1.4s infinite;background:#FFE8F1;padding:6px 10px;border-radius:6px;border:2px solid var(--fuc)">⌨</div>
+            <div style="font-size:11px;color:#666">← Ese ícono es "Opciones de diseño"</div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0">
+          <div style="font-size:12px;font-weight:700;color:var(--mar);margin-bottom:8px">Menu that appears when you click:</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11px">
+            <div style="background:#f5f5f5;padding:8px;border-radius:6px;text-align:center">📄<br>Online<br><span style="color:#888;font-size:9px">(NO usar)</span></div>
+            <div style="background:#FFE8F1;border:2px solid var(--fuc);padding:8px;border-radius:6px;text-align:center;animation:pulse 1.4s infinite">▦<br><b>Square</b><br><span style="color:var(--fuc);font-size:9px">USE THIS ✓</span></div>
+            <div style="background:#f5f5f5;padding:8px;border-radius:6px;text-align:center">▤<br>Tight</div>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li><b>Click</b> on the image once</li>
+            <li>A small <b>menu</b> appears beside the image (with a ⌨ icon)</li>
+            <li>Click on that icon — the <b>Layout Options</b> appear</li>
+            <li>Choose <span class="word-key">Square</span> or <span class="word-key">Tight</span></li>
+            <li>Now you can <b>drag</b> the image next to the fact's text</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 4.4: BORDES -->
+    <div class="step-card">
+      <div class="step-head pur">
+        <div class="num">4</div>
+        <div>
+          <h3>Add a border to each fact</h3>
+          <p>To make it look like a card</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="word-app">
+          <div class="word-titlebar">
+            <span>📄 My Guide - Word</span>
+            <div class="actions"><span></span><span></span><span></span></div>
+          </div>
+          <div class="word-tabs">
+            <div class="word-tab active highlight">Home</div>
+            <div class="word-tab">Insert</div>
+            <div class="word-tab">Design</div>
+          </div>
+          <div class="word-ribbon">
+            <div class="ribbon-group">
+              <div class="ribbon-group-content">
+                <button class="btn-ribbon row"><b>N</b></button>
+                <button class="btn-ribbon row"><i>K</i></button>
+              </div>
+              <div class="ribbon-group-label">Font</div>
+            </div>
+            <div class="ribbon-group" style="position:relative">
+              <div class="ribbon-group-content" style="max-width:200px">
+                <button class="btn-ribbon row">≡•</button>
+                <button class="btn-ribbon row">1.≡</button>
+                <button class="btn-ribbon row">≡</button>
+                <button class="btn-ribbon row highlight" title="Bordes">⬚</button>
+                <span class="arrow-pointer" style="top:38px;right:18px">⬆</span>
+              </div>
+              <div class="ribbon-group-label">Paragraph</div>
+            </div>
+          </div>
+          <div class="word-doc">
+            <div style="font-size:13px;font-weight:700;text-align:center;color:var(--mar);margin-bottom:10px">FACTS CURIOSOS</div>
+            <div style="display:flex;align-items:center;gap:12px;border:2px solid var(--cel);border-radius:8px;padding:10px;margin:6px 0;background:#f0fbff">
+              <div style="font-size:36px">🧠</div>
+              <div style="font-size:11px;line-height:1.5"><b>1.</b> The human brain can store 2.5 million gigabytes.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;border:2px solid var(--fuc);border-radius:8px;padding:10px;margin:6px 0;background:#fff0f7">
+              <div style="font-size:36px">📖</div>
+              <div style="font-size:11px;line-height:1.5"><b>2.</b> Reading 20 min a day = 1.8 million words per year.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="sl-title"><div class="ico">👆</div>FOLLOW THESE STEPS</div>
+          <ol>
+            <li>Select the paragraph of the first fact (the text, not the image)</li>
+            <li>Pestaña <span class="word-key">Home</span> → grupo <b>Paragraph</b></li>
+            <li>Find the <span class="word-key">⬚ Borders</span> button (square with lines)</li>
+            <li>Click the small arrow and choose <span class="word-key">Borders and Shading</span></li>
+            <li>Choose the <b>style</b> (line, double, dotted), <b>color</b> and <b>thickness</b></li>
+            <li>Under "Apply to:" choose <b>Paragraph</b> and press <span class="word-key">OK</span></li>
+            <li>Repeat for each fact — use different colors to make it look varied</li>
+          </ol>
+        </div>
+
+        <div class="tip-wrobit">
+          <div class="ico">🎉</div>
+          <div>
+            <h5>CONGRATULATIONS, YOU'RE DONE!</h5>
+            <p>Your 4 pages are ready. <b>Save your file</b> with Ctrl + S and submit it to your teacher. If you want, you can also export it to PDF: <b>File → Save As → type: PDF</b>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="try-section">
+      <h4>🏆 YOU COMPLETED THE GUIDE!</h4>
+      <p>Tu Guía de Supervivencia Escolar tiene 4 páginas con todo lo aprendido:<br>
+      <b>Format + Image + Borders + Tabla + Viñetas + Columnas + Bordes de párrafo</b></p>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-nav" onclick="goToStep(3)">← Page 3</button>
+      <button class="btn-nav primary" onclick="goToStep(0)">🏠 Back to Home</button>
+    </div>
+  </div>
+
+</div><!-- /outer -->
+
+<script>
+function goToStep(n){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+  document.querySelectorAll('.prog-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+n).classList.add('show');
+  const stepEl = document.querySelector('.prog-step[data-step="'+n+'"]');
+  if(stepEl) stepEl.classList.add('active');
+  // Mark previous as done
+  for(let i=0;i<n;i++){
+    const el = document.querySelector('.prog-step[data-step="'+i+'"]');
+    if(el && i>0) el.classList.add('done');
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
